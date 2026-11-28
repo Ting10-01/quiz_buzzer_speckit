@@ -165,6 +165,7 @@ description: "Task list for 005 搶答與判定"
 - [X] T034 圖表一致性驗證：比對 `server/src/submission/`、`frontend/src/services/server/ServerSubmissionService.ts`、`shared/src/submissionEvents.ts` 與 `diagrams/005-*.puml` 的組件、類別、方法與呼叫順序，結果寫入 `specs/005-buzz-submission/diagram-verification.md`（原則 I）
 - [X] T035 （定案不做）（等 001 把 `Submission.rank` 改成可選後才做）修改 `server/src/submission/SubmissionVisibility.ts` 的 `forStudent` 為不放 `rank`，並把 T006、T025、T027 中「學生的 `rank` 為 0」的檢查改成「學生的資料沒有 `rank` 屬性」（spec「需請 001 修改」、research RD-06）
     - 2026-11-29：定案不做。001 已完成，`Submission.rank` 維持必填，不再為此修改 001；學生頁面不顯示順位，`forStudent` 一律填 0 不會透露其他組是否已送出，REQ-SUB-16 已滿足（T032 確認學生收到的 `rank` 全為 0）
+- [X] T067 修改 `server/src/submission/SubmissionVisibility.ts` 的註解：拿掉「等 001 把 `Submission.rank` 改成可選」，改為學生一律收到 0（T035 定案不做）；只改註解，不改行為
 
 ---
 
@@ -275,7 +276,7 @@ US3（隔離驗證）→ US4（壓力測試）→ Polish。每個 User Story 的
 | --- | --- |
 | `CommandQueue`、`SequenceClock`（004，005 只使用） | T011、T012、T015、T016、T018、T022、T029 |
 | `SubmissionStore`、`QuestionSubmissions`、`SubmissionRecord` | T004、T005、T062、T063（`app.submissions`） |
-| `SubmissionVisibility` | T006、T007、T035 |
+| `SubmissionVisibility` | T006、T007、T035、T067 |
 | `SubmissionEngine` | T010、T011、T012、T015、T018、T021 |
 | `SubmissionGateway` | T013、T016、T026 |
 | `SubmissionNotifier` | T008、T009、T026、T030 |

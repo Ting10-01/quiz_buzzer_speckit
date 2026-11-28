@@ -2,7 +2,7 @@ import type { Submission } from '@quiz-buzzer/shared/entities';
 import type { SubmissionRecord } from './SubmissionStore.js';
 
 // What each audience may see of a record (REQ-SUB-16, research RD-06). The real rank tells whether
-// other groups have submitted, so students always get 0 until 001 makes Submission.rank optional (T035).
+// other groups have submitted, so students always get 0. Submission.rank stays required (T035 dropped).
 export class SubmissionVisibility {
   forTeacher(record: SubmissionRecord): Submission {
     return {
