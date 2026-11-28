@@ -122,4 +122,4 @@
 
 - 第 5 次修正後沒有 CRITICAL、HIGH、MEDIUM；人工審查（原則 X）後可以進入 `/speckit-implement` Phase 1。
 - 依 CLAUDE.md 第 3 節，spec 的修改要先獨立 commit（`spec` 類型），再 commit plan、tasks 等設計文件與圖表。
-- 001 把 `Submission.rank` 改成可選後，執行 T035。
+- ~~001 把 `Submission.rank` 改成可選後，執行 T035。~~ 2026-11-29 定案不做：001 不改，學生維持收到 0。

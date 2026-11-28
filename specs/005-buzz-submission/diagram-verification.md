@@ -31,7 +31,7 @@
 | Notifier ..> GroupMembership：只送 groupOf = 該組的連線 | `SubmissionNotifier.ts:74-78` | 一致 | |
 | ResultService（006）..> SubmissionStore | 驗證時 `index.ts:9` 只 export 類別 | 差異 | 實例只存在 `submissionRoutes` 內；已改為 `app.submissions`（D8） |
 | 註解：同一條佇列、臨界區沒有 await 與網路傳送 | `SubmissionEngine.ts:44-83, 116-146`；`SubmissionNotifier.ts:18-20` | 一致 | |
-| 註解：學生 rank 一律為 0 | `SubmissionVisibility.ts:18-20` | 一致 | T035 等 001 |
+| 註解：學生 rank 一律為 0 | `SubmissionVisibility.ts:18-20` | 一致 | T035 定案不做（2026-11-29），維持填 0 |
 
 ## 類別圖
 

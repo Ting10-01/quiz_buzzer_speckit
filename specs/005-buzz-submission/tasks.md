@@ -6,7 +6,7 @@ description: "Task list for 005 搶答與判定"
 
 **Input**: Design documents from `specs/005-buzz-submission/`
 
-**Prerequisites**: plan.md、spec.md、research.md、data-model.md、contracts/、quickstart.md；001–004 已合併（以 `main` 目前的版本為準）（含 004 的 `CommandQueue`、`SequenceClock`、`ActivityStore`、`GroupMembership`、`ActivityManager`、`RealtimeClient`，與 002 的 `buildApp`、`app.io`、`TEACHER_ROOM`、`app.requireTeacher`、`ApiClient`）。005 不需要 001 再改頁面；只有 T035 要等 001 把 `Submission.rank` 改成可選
+**Prerequisites**: plan.md、spec.md、research.md、data-model.md、contracts/、quickstart.md；001–004 已合併（以 `main` 目前的版本為準）（含 004 的 `CommandQueue`、`SequenceClock`、`ActivityStore`、`GroupMembership`、`ActivityManager`、`RealtimeClient`，與 002 的 `buildApp`、`app.io`、`TEACHER_ROOM`、`app.requireTeacher`、`ApiClient`）。005 不需要 001 再改頁面；T035（等 001 把 `Submission.rank` 改成可選）已於 2026-11-29 定案不做
 
 **Tests**: constitution 原則 VIII 要求每個 User Story 至少一個正常案例與一個邊界案例的自動化測試；US4 另有壓力測試。測試先寫、先確認失敗，再實作。
 
@@ -163,7 +163,8 @@ description: "Task list for 005 搶答與判定"
 - [X] T063 在 `server/src/submission/index.ts` 以 `app.decorate('submissions', submissions)` 提供 `SubmissionStore`，並宣告 `FastifyInstance.submissions` 型別；比照 004 `createActivityModule`，讓 `submissionRoutes` 的 decorate 掛在根 instance 上（`skip-override`），依 T062
 - [X] T033 依 `specs/005-buzz-submission/quickstart.md` 執行所有自動化測試（含 001–004 既有的測試），並把人工驗證情境 1–16 從頭走一次，結果寫入 `specs/005-buzz-submission/manual-verification.md`（原則 VIII）
 - [X] T034 圖表一致性驗證：比對 `server/src/submission/`、`frontend/src/services/server/ServerSubmissionService.ts`、`shared/src/submissionEvents.ts` 與 `diagrams/005-*.puml` 的組件、類別、方法與呼叫順序，結果寫入 `specs/005-buzz-submission/diagram-verification.md`（原則 I）
-- [ ] T035 （等 001 把 `Submission.rank` 改成可選後才做）修改 `server/src/submission/SubmissionVisibility.ts` 的 `forStudent` 為不放 `rank`，並把 T006、T025、T027 中「學生的 `rank` 為 0」的檢查改成「學生的資料沒有 `rank` 屬性」（spec「需請 001 修改」、research RD-06）
+- [X] T035 （定案不做）（等 001 把 `Submission.rank` 改成可選後才做）修改 `server/src/submission/SubmissionVisibility.ts` 的 `forStudent` 為不放 `rank`，並把 T006、T025、T027 中「學生的 `rank` 為 0」的檢查改成「學生的資料沒有 `rank` 屬性」（spec「需請 001 修改」、research RD-06）
+    - 2026-11-29：定案不做。001 已完成，`Submission.rank` 維持必填，不再為此修改 001；學生頁面不顯示順位，`forStudent` 一律填 0 不會透露其他組是否已送出，REQ-SUB-16 已滿足（T032 確認學生收到的 `rank` 全為 0）
 
 ---
 
@@ -193,7 +194,7 @@ description: "Task list for 005 搶答與判定"
 - **US2（Phase 4）**：依賴 US1（判定需要送出）；T043 依賴 T022、T023；T044 依賴 T043
 - **US3（Phase 5）**：依賴 US1、US2（要有送出與判定才能檢查隔離）
 - **US4（Phase 6）**：依賴 US1、US2
-- **Polish（Phase 7）**：依賴全部 User Story；T035 另依賴 001 修改 `Submission.rank`
+- **Polish（Phase 7）**：依賴全部 User Story；T035 原本依賴 001 修改 `Submission.rank`，已定案不做
 
 ### Within Each User Story
 

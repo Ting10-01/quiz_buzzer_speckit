@@ -51,7 +51,7 @@
 
 - **Decision**: 學生端只會收到本組的送出：`submission:submit` 的 ack、`submission:own` 的 ack、`submission:groupSubmitted`、`submission:judged`，全部經 `SubmissionVisibility.forStudent()` 產生，`rank` 一律為 0。送出列表只能經 `app.requireTeacher` 的 HTTP 與 `TEACHER_ROOM` 取得。學生請求中夾帶的 `groupNumber` 一律忽略。
 - **Rationale**: 限制在伺服器端執行（原則 VI）；真正的順位會透露其他組是否已送出。001 的 `Submission.rank` 目前是必填（2026-11-22 使用者決定：在 001 改成可選之前填 0）。001 的學生頁面不顯示順位，所以 0 不會出現在畫面上。
-- **001 改成可選之後**: `forStudent` 改成不放 `rank`，其他程式不變；這是 005 的一項後續任務（tasks T035），等 001 改完再做。
+- **001 改成可選之後**: `forStudent` 改成不放 `rank`，其他程式不變；原本列為 005 的後續任務（tasks T035）。2026-11-29 定案不做：001 不改，學生維持收到 0。
 
 ## RD-07 判定規則、自動結束與 `JudgeOutcome`（REQ-SUB-11～15）
 
