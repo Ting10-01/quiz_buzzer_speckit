@@ -2,7 +2,7 @@
 
 **Feature**: `005-buzz-submission` | **Date**: 2026-11-21（2026-11-22 配合 001 最終版修訂） | **Blueprint**: [`diagrams/005-class.puml`](../../diagrams/005-class.puml)
 
-類別名稱、欄位、方法、關聯與類別圖一一對應。001 的實體（`Submission`、`Judgement`、`ValidationError`、`JudgeOutcome`、`Activity`）與介面（`SubmissionService`）定義在 001 最終版的 [data-model.md](../001-ui-prototype/data-model.md)，005 不改欄位。`Submission.rank` 是必填，在 001 改成可選之前，學生視角一律填 0（spec「需請 001 修改」）。
+類別名稱、欄位、方法、關聯與類別圖一一對應。001 的實體（`Submission`、`Judgement`、`ValidationError`、`JudgeOutcome`、`Activity`）與介面（`SubmissionService`）定義在 001 最終版的 [data-model.md](../001-ui-prototype/data-model.md)，005 不改欄位。`Submission.rank` 是必填，學生視角一律填 0（2026-11-29 定案不請 001 改成可選，見 spec「需請 001 修改」）。
 
 ## 1. 001 的實體（只列 005 使用的部分）
 
@@ -99,7 +99,7 @@
 
 | 類別 | 成員 | 說明 |
 | --- | --- | --- |
-| `SubmissionVisibility` | `forTeacher(record)`、`forStudent(record)` | `forStudent` 的 `rank` 一律為 0（REQ-SUB-16）；001 改成可選後改為不放 |
+| `SubmissionVisibility` | `forTeacher(record)`、`forStudent(record)` | `forStudent` 的 `rank` 一律為 0（REQ-SUB-16） |
 | `SubmissionNotifier` | `pending: Set<number>`、`timer`；`submissionsChanged(q)`、`groupSubmitted(record)`、`judged(record)`、`flush()` | 三個方法都只排程（`setImmediate`），不在呼叫當下 `emit`，因為呼叫者在 `CommandQueue.run` 內（004 RA-04）。老師列表 200 ms 合併後送 `app.io.to(TEACHER_ROOM)`；組員送出與判定不合併，送給 `GroupMembership.groupOf(socket) === n` 的連線（research RD-05） |
 | `SubmissionGateway` | `register(io)`、`onSubmit(socket, request, ack)`、`onOwn(socket, request, ack)` | 在 002 的 `app.io` 上註冊；取得組別後 `commandQueue.run(() => engine.submit(group, request))`、`engine.ownSubmission(group, q)`，ack 回覆 |
 | `SubmissionRoutes` | `register(app)`、`list(q)`、`judge(q, request)` | 以 `app.register` 註冊在 002 的 `buildApp`；兩個路由都掛 `{ preHandler: app.requireTeacher }`，錯誤回應 `{ code, message }`；見 [contracts/submission-api.md](./contracts/submission-api.md) |

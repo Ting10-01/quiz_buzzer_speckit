@@ -5,7 +5,7 @@
 ## 前置條件
 
 - Node.js 24 LTS；在 repo 根目錄 `npm install`。
-- 001、002、003、004 已合併（以 `main` 目前的版本為準）。005 不需要 001 再改頁面；`Submission.rank` 在 001 改成可選之前，學生收到的一律是 0。
+- 001、002、003、004 已合併（以 `main` 目前的版本為準）。005 不需要 001 再改頁面；`Submission.rank` 維持必填，學生收到的一律是 0（2026-11-29 定案）。
 - 手動操作時需要 Google 登入的環境變數（`GOOGLE_CLIENT_ID`、`GOOGLE_CLIENT_SECRET`、`GOOGLE_API_KEY`、`GOOGLE_APP_ID`），由使用者自行設定；自動化測試以 002 的測試替身取代 Google，不需要這些變數。
 
 ## 自動化測試

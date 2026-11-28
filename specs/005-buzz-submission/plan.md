@@ -6,7 +6,7 @@
 
 ## Summary
 
-005 以真正的實作取代 001 的 `MockSubmissionService`，實作 001 最終版 `SubmissionService` 的七個方法，配合 001 的頁面現況、不改頁面。學生在一題開放後經 Socket.IO 整組送出，伺服器依連線判斷組別（004 `GroupMembership`），所有送出與老師的判定都放進 004 的 `CommandQueue.run`（與 004 的開放、結束一題共用同一個順序）同步逐一處理，取得連續的順位；經過時間用 004 的 `SequenceClock.stamp()` 減去 004 記錄的開放時間。老師經 HTTP（002 `app.requireTeacher`）依順序判定：只有最前面的待判定答案可判定；接受時在同一個 `run` 內呼叫 004 的 `ActivityManager.endQuestion(n)` 自動結束本題，其餘待判定答案改為未判定，`judge` 回傳 `JudgeOutcome { submissions, activity }` 讓老師頁面依階段切換；不接受時該組不能重送，學生停在等待判定頁。同組組員送出時，伺服器通知同組其他分頁（`onGroupSubmitted`）；學生加入時可取得本組這一題的送出（`getGroupSubmission`）。學生只收到本組的送出與判定，`rank` 一律為 0（R9；001 改成可選前的做法）。送出結果存在 `SubmissionStore`，提供給 006。
+005 以真正的實作取代 001 的 `MockSubmissionService`，實作 001 最終版 `SubmissionService` 的七個方法，配合 001 的頁面現況、不改頁面。學生在一題開放後經 Socket.IO 整組送出，伺服器依連線判斷組別（004 `GroupMembership`），所有送出與老師的判定都放進 004 的 `CommandQueue.run`（與 004 的開放、結束一題共用同一個順序）同步逐一處理，取得連續的順位；經過時間用 004 的 `SequenceClock.stamp()` 減去 004 記錄的開放時間。老師經 HTTP（002 `app.requireTeacher`）依順序判定：只有最前面的待判定答案可判定；接受時在同一個 `run` 內呼叫 004 的 `ActivityManager.endQuestion(n)` 自動結束本題，其餘待判定答案改為未判定，`judge` 回傳 `JudgeOutcome { submissions, activity }` 讓老師頁面依階段切換；不接受時該組不能重送，學生停在等待判定頁。同組組員送出時，伺服器通知同組其他分頁（`onGroupSubmitted`）；學生加入時可取得本組這一題的送出（`getGroupSubmission`）。學生只收到本組的送出與判定，`rank` 一律為 0（R9；2026-11-29 定案不請 001 改成可選）。送出結果存在 `SubmissionStore`，提供給 006。
 
 **以三張圖為藍圖**：組件、類別、方法與呼叫順序一律依 [`diagrams/005-component.puml`](../../diagrams/005-component.puml)、[`diagrams/005-class.puml`](../../diagrams/005-class.puml)、[`diagrams/005-sequence.puml`](../../diagrams/005-sequence.puml)。下方「藍圖對照」把圖中每個組件與類別對應到程式檔案；[data-model.md](./data-model.md) 的類別、欄位、方法與類別圖一一對應。
 
@@ -77,7 +77,7 @@
 | A-5 | 005 的老師路由加進 002 的老師路由清單測試（002 T043），確認沒有老師憑證時被 `app.requireTeacher` 拒絕 | 002 | 待 T022 加入 |
 | A-6 | 002 提供測試用的老師憑證取得方式（不連 Google），供 005 的整合、端對端與壓力測試使用；學生加入組別與開題直接走 004 的 `group:join` 與 HTTP | 002、004 | 已確認：004 的 `activityTestServer.ts` 經 002 的 `FakeGoogleGateway` 取得 `teacherToken`，並有 `rotateTeacher()` |
 | A-7 | 006 以 `SubmissionStore.list(n)`、`winner(n)` 取得每題結果；`list` 回傳老師視角（含 `rank`）的 `Submission[]` | 006 | 006 尚未開始 |
-| A-8 | 001 把 `Submission.rank` 改成可選之前，學生視角 `rank` 填 0；改完後由 005 的後續任務 T035 改成不放 `rank`。這一項不阻擋 005 的實作 | 001 | 未完成（`shared/src/entities.ts` 的 `rank` 仍為必填） |
+| A-8 | 001 把 `Submission.rank` 改成可選之前，學生視角 `rank` 填 0；改完後由 005 的後續任務 T035 改成不放 `rank`。這一項不阻擋 005 的實作 | 001 | 2026-11-29 定案不做：`rank` 維持必填，學生視角一律填 0，T035 不做 |
 
 ## Project Structure
 
